@@ -1,21 +1,26 @@
 .container {
   min-height: 100vh;
-  padding: 0 0.5rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 .main {
-  padding: 5rem 0;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+}
+
+.hero {
   text-align: center;
+  margin-bottom: 4rem;
+  padding: 2rem 0;
 }
 
 .logoContainer {
@@ -25,39 +30,229 @@
 .appleLogo {
   width: 120px;
   height: 120px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.appleLogo:hover {
+  transform: scale(1.05);
 }
 
 .title {
   margin: 0;
-  line-height: 1.15;
-  font-size: 3rem;
-  font-weight: 600;
+  line-height: 1.2;
+  font-size: 3.5rem;
+  font-weight: 700;
   color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   margin-bottom: 1rem;
 }
 
-.description {
+.subtitle {
   margin: 0;
-  line-height: 1.5;
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 600px;
+  line-height: 1.6;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 700px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+.content {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 3rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.sectionTitle {
+  margin: 0 0 1.5rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+.sectionText {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  color: #555;
+  text-align: center;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.featureCard {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.featureCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.featureTitle {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.featureText {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 1rem;
+  color: #666;
+}
+
+.ctaSection {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.ctaTitle {
+  margin: 0 0 1rem 0;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.ctaText {
+  margin: 0 0 2rem 0;
+  line-height: 1.7;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.contactButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contactButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.contactButton:active {
+  transform: translateY(0);
+}
+
+.emailText {
+  margin: 1.5rem 0 0 0;
+  line-height: 1.7;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.emailLink {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.emailLink:hover {
+  color: #764ba2;
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
+  .main {
+    padding: 2rem 1rem;
+  }
+
+  .hero {
+    margin-bottom: 3rem;
+    padding: 1rem 0;
+  }
+
   .title {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
   
-  .description {
-    font-size: 1rem;
+  .subtitle {
+    font-size: 1.2rem;
     padding: 0 1rem;
   }
   
   .appleLogo {
-    width: 80px;
-    height: 80px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .section {
+    padding: 2rem 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.6rem;
+  }
+
+  .sectionText {
+    font-size: 1rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featureCard {
+    padding: 1.5rem;
+  }
+
+  .ctaSection {
+    padding: 2rem 1.5rem;
+  }
+
+  .ctaTitle {
+    font-size: 1.6rem;
+  }
+
+  .ctaText {
+    font-size: 1rem;
+  }
+
+  .contactButton {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  .emailText {
+    font-size: 1rem;
+    margin-top: 1.25rem;
   }
 }
